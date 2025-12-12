@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAMI FLOW | Streetwear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- RESET E VARIÁVEIS --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #f5f5f5;
+            --accent-color: #e63946; /* Vermelho Kami */
+            --gray-dark: #1a1a1a;
+            --gray-light: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .icons {
+            display: flex;
+            gap: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: 700;
+            border: 2px solid var(--accent-color);
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+
+        /* --- COLEÇÃO (PRODUTOS) --- */
+        .collection {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--gray-dark);
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            background-color: #333; /* Placeholder para imagem */
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        /* Classes para imagens de exemplo */
+        .img-1 { background: url('https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=500') center/cover; }
+        .img-2 { background: url('https://images.unsplash.com/photo-1551488852-0801726a9941?q=80&w=500') center/cover; }
+        .img-3 { background: url('https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=500') center/cover; }
+        .img-4 { background: url('https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=500') center/cover; }
+
+        .product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-info p {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .price {
+            display: block;
+            margin-top: 10px;
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* --- SOBRE A MARCA --- */
+        .about {
+            background-color: var(--gray-dark);
+            padding: 80px 5%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .about-img {
+            flex: 1;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1000') center/cover;
+            min-width: 300px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--gray-dark);
+        }
+
+        .socials {
+            margin-bottom: 20px;
+        }
+
+        .socials i {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: var(--gray-light);
+            transition: 0.3s;
+        }
+
+        .socials i:hover {
+            color: var(--accent-color);
+        }
+
+        footer p {
+            color: var(--gray-light);
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            
+            nav {
+                display: none; /* Em um site real, aqui entraria um menu hambúrguer */
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">KAMI <span>FLOW</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#shop">Coleção</a></li>
+                <li><a href="#about">Conceito</a></li>
+            </ul>
+        </nav>
+        <div class="icons">
+            <i class="ph ph-magnifying-glass"></i>
+            <i class="ph ph-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>O Espírito do Movimento</h1>
+        <p>Streetwear autêntico para quem cria o próprio caminho.</p>
+        <a href="#shop" class="btn">Ver Coleção</a>
+    </section>
+
+    <section class="collection" id="shop">
+        <h2 class="section-title"><span>Destaques</span></h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img img-1"></div>
+                <div class="product-info">
+                    <h3>Kami Basic Tee - Black</h3>
+                    <p>Algodão Premium</p>
+                    <span class="price">R$ 89,90</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img img-2"></div>
+                <div class="product-info">
+                    <h3>Flow Hoodie - Oversized</h3>
+                    <p>Conforto Maximo</p>
+                    <span class="price">R$ 199,90</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img img-3"></div>
+                <div class="product-info">
+                    <h3>Kami Tech Jacket</h3>
+                    <p>Corta-vento Impermeável</p>
+                    <span class="price">R$ 259,90</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img img-4"></div>
+                <div class="product-info">
+                    <h3>Boné Five Panel Flow</h3>
+                    <p>Acessórios</p>
+                    <span class="price">R$ 79,90</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-text">
+            <h2>A Essência Kami Flow</h2>
+            <p><strong>Kami (神)</strong> representa o espírito, o divino. <strong>Flow</strong> é o estado de fluidez, o ritmo das ruas.</p>
+            <p>Nascemos da necessidade de unir o conforto urbano com uma estética minimalista e espiritual. Nossas peças não são apenas roupas, são uma extensão da sua mentalidade.</p>
+            <a href="#" class="btn">Saiba Mais</a>
+        </div>
+        <div class="about-img"></div>
+    </section>
+
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-tiktok-logo"></i></a>
+        </div>
+        <p>&copy; 2025 Kami Flow Clothing. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
